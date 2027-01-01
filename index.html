@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSE 專注溫習室｜中六自適應學習平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Subject & Focus Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-area">
+          <button class="brand-btn" id="brand-home-btn" title="返回溫習地圖">
+            <span class="brand-mark">DSE</span>
+            <span class="brand-title">專注溫習室</span>
+          </button>
+          <nav class="subject-switcher" id="subject-switcher" aria-label="學科切換"></nav>
+        </div>
+
+        <div class="topbar-tools">
+          <!-- ADHD Focus Timer -->
+          <div class="focus-timer" id="focus-timer" aria-label="專注計時器">
+            <span class="timer-dot" id="timer-dot"></span>
+            <span class="timer-display" id="timer-display">15:00</span>
+            <button class="timer-btn" id="timer-toggle-btn" title="開始／暫停計時">開始</button>
+            <button class="timer-btn timer-btn-ghost" id="timer-preset-btn" title="切換時長（5 / 15 / 25 分鐘）">15分</button>
+          </div>
+
+          <button class="icon-btn" id="theme-toggle-btn" title="切換深色／護眼模式" aria-label="切換深色模式">☾</button>
+        </div>
+      </div>
+
+      <!-- Primary Mode Tabs -->
+      <div class="subnav">
+        <div class="subnav-inner" id="main-nav">
+          <button class="nav-tab active" data-view="dashboard">
+            <span class="nav-icon">🗺️</span> 溫習地圖
+          </button>
+          <button class="nav-tab" data-view="diagnostic">
+            <span class="nav-icon">🎯</span> 診斷測試
+          </button>
+          <button class="nav-tab" data-view="pastpapers">
+            <span class="nav-icon">📜</span> DSE 歷年真題
+          </button>
+          <button class="nav-tab" data-view="mistakes">
+            <span class="nav-icon">📌</span> 錯題本
+            <span class="nav-badge hidden" id="mistakes-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="main-container" id="main-content" tabindex="-1"></main>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Modal Root -->
+    <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+  </div>
+
+  <!-- Extensible Subject Registry & State -->
+  <script src="js/subjects/registry.js"></script>
+  <script src="js/state.js"></script>
+
+  <!-- Chinese Subject Modules (Future subjects: add js/subjects/english/subject.js etc.) -->
+  <script src="js/subjects/chinese/texts-part1.js"></script>
+  <script src="js/subjects/chinese/texts-part2.js"></script>
+  <script src="js/subjects/chinese/reading-writing.js"></script>
+  <script src="js/subjects/chinese/subject.js"></script>
+
+  <!-- Core Application Controller -->
+  <script src="js/app.js"></script>
+</body>
+</html>
